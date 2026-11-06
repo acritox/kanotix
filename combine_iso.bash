@@ -1,6 +1,7 @@
 #!/bin/bash
 # ./combine_iso.bash kanotix64.iso kanotix32.iso kanotix-2in1.iso
 
+scriptdir="$(dirname "$(readlink -f "$0")")"
 wd=tmp
 iso=1
 isos=()
@@ -12,7 +13,8 @@ cleanup ()
 	while ((iso--))
 	do
 		[ -d "$wd/iso$iso" ] || continue
-		umount "$wd/iso$iso" || umount -l "$wd/iso$iso" | :
+		umount "$wd/iso$iso" 2>/dev/null ||
+			umount -l "$wd/iso$iso" 2>/dev/null || :
 		rm -rf "$wd/iso$iso"
 	done
 	rm -rf "$wd"
@@ -94,7 +96,6 @@ do
 		echo "Error! live$suffix already exists!"
 	done
 	sfx[$i]="$suffix"
-	sfx[$i]="$suffix"
 	mv out/live out/live$suffix || :
 done
 
@@ -146,7 +147,7 @@ tr '\a' '\n' <<<"$tail" >> out/boot/grub/grub.cfg
 
 vim out/boot/grub/grub.cfg
 
-wget -qO- "http://git.acritox.com/kanotix/plain/config/binary_iso/isoimage.sort" | sed "s/^binary/out/" > isoimage.sort
+sed "s/^binary/out/" "$scriptdir/config/binary_iso/isoimage.sort" > isoimage.sort
 
 echo "Generating md5sums.txt..."
 cd out
@@ -163,5 +164,10 @@ find . -type f \
 cd ..
 
 genisoimage -J -l -cache-inodes -allow-multidot -A "$opt_appid" -publisher "$opt_pubid" -p "$opt_preid" -V "$opt_volid" -no-emul-boot -boot-load-size 4 -boot-info-table -r -b boot/grub/grub_eltorito -sort isoimage.sort -o "$out" out
+
+# Turn the plain genisoimage image into a hybrid image (MBR, Apple Partition
+# Map and the EFI El Torito section).
+echo "Creating hybrid ISO..."
+"$scriptdir/isohybrid-acritox" "$out"
 cd -
 
