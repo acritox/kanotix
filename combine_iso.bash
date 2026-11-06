@@ -104,7 +104,7 @@ mkdir out/live
 mv "$(ls -t out/live*/memtest* | tail -n1)" out/live/
 rm -f out/live?*/memtest*
 
-rm -f out/md5sum.txt out/boot.catalog
+rm -f out/*SUMS out/*sum.txt out/*sum.README out/boot.catalog
 
 # generate grub.cfg
 { read head; read block; read tail; } < <(cat out/boot/grub/grub.cfg | tr '\n' '\a' | sed 's/\a#####\a/\n/g')
@@ -149,7 +149,7 @@ vim out/boot/grub/grub.cfg
 
 sed "s/^binary/out/" "$scriptdir/config/binary_iso/isoimage.sort" > isoimage.sort
 
-echo "Generating md5sums.txt..."
+echo "Generating sha256sum.txt..."
 cd out
 find . -type f \
         \! -path './isolinux/isolinux.bin' \
@@ -157,10 +157,10 @@ find . -type f \
         \! -path './boot/grub/grub_eltorito' \
         \! -path './boot.catalog' \
         \! -path './boot.isohybrid' \
-        \! -path './md5sum.txt' \
-        \! -path './sha1sum.txt' \
-        \! -path './sha256sum.txt' \
--print0 | sort -z | xargs -0 md5sum > md5sum.txt
+        \! -path './*SUMS' \
+        \! -path './*sum.txt' \
+        \! -path './*sum.README' \
+-print0 | sort -z | xargs -0 sha256sum > sha256sum.txt
 cd ..
 
 genisoimage -J -l -cache-inodes -allow-multidot -A "$opt_appid" -publisher "$opt_pubid" -p "$opt_preid" -V "$opt_volid" -no-emul-boot -boot-load-size 4 -boot-info-table -r -b boot/grub/grub_eltorito -sort isoimage.sort -o "$out" out

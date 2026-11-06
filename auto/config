@@ -67,7 +67,7 @@ lb config noauto \
 	--repositories "" \
 	--security "${KSECURITY}" \
 	--updates "${KUPDATES}" \
-	--checksums md5 \
+	--checksums sha256 \
 	--syslinux-timeout 5 \
 	--syslinux-menu true \
 	--syslinux-splash config/binary_syslinux/splash.png \

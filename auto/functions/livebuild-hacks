@@ -3,11 +3,15 @@
 
 current_script="$(basename "$0"|sed 's/^lb_//')"
 
-# remove isohybrid-acritox space file from md5sums.txt because it will be
-# modified afterwards so the checksum will never match
+# remove isohybrid-acritox space file from the checksum files because it will
+# be modified afterwards so the checksum will never match
 if [ "$current_script" = "binary_iso" ]; then
 	echo "HOOK: livebuild-hacks@binary_iso: fix isohybrid-acritox checksums"
-    sed -i '/boot\.isohybrid/d' binary/md5sum.txt
+	for checksum in binary/*sum.txt
+	do
+		[ -e "$checksum" ] || continue
+		sed -i '/boot\.isohybrid/d' "$checksum"
+	done
 fi
 
 # ISO sorting
