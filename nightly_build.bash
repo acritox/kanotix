@@ -69,6 +69,13 @@ rm -f $target/isos-failed.txt
 ## remove gfxdetect entries from grub.cfg (for non-gfxdetect-builds)
 #sed -i '/gfxdetect/,/^}/{d}' config/binary_grub/grub.cfg
 
+BUILD_FORKY=false
+BUILD_FORKY_EEE_I386=false
+BUILD_FORKY_EEE_AMD64=false
+BUILD_FORKY_AMD64=false
+BUILD_FORKY_KDE_AMD64=false
+BUILD_FORKY_LXDE_AMD64=false
+BUILD_FORKY_I386=false
 BUILD_TRIXIE=true
 BUILD_TRIXIE_EEE_I386=true
 BUILD_TRIXIE_EEE_AMD64=false
@@ -76,7 +83,196 @@ BUILD_TRIXIE_AMD64=true
 BUILD_TRIXIE_I386=false
 BUILD_BOOKWORM=true
 BUILD_BOOKWORM_EEE=true
-BUILD_BULLSEYE=false # only eeepc
+
+################### COLDFIRE  ###################
+
+if $BUILD_FORKY; then
+git checkout auto/config
+DISTRO=forky
+KDISTRO=coldfire
+rm -rf cache tmpfs/cache
+sed -i 's/\(export LB_DISTRIBUTION=\).*/\1"'$DISTRO'"/' auto/config
+
+
+cat <<"EOF" >$target/readme-$KDISTRO.txt
+Coldfirefire Isos are in alpha state.
+===================================
+Based on Debian14 forky (testing).
+Isos are nightly builds.
+acritox installer(recommended)
+and calamares installer are provided.(testing requiered)
+
+i386 eeepc4G.iso not build yet
+EOF
+
+ln -s $target/readme-$KDISTRO.txt $next/readme-$KDISTRO.txt
+
+if $BUILD_FORKY_EEE_AMD64; then
+# eeepc4G amd64 with LXDE
+lb clean
+lb config -d $DISTRO -p "kanotix-eeepc4G firefox systemd-extra" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a amd64 --initsystem systemd --initramfs live-boot
+echo Kanotix coldfire-nightly Coldfire64 $d$v eeepc4G > config/chroot_local-includes/etc/kanotix-version
+lb build; cd tmpfs; ./isohybrid-acritox kanotix64.iso
+check_iso
+mv kanotix64.iso $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso; cd ..
+cp tmpfs/binary.packages $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.packages
+cp tmpfs/binary.log $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.log
+cd $target
+if [ ! -f kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso ]; then
+        echo "$KDISTRO amd64 eeepc4G failed" >>isos-failed.txt
+        cd -
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix64-coldfire-nightly-eeepc4G.log
+else
+        md5sum -b kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso > kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.md5
+        zsyncmake kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso
+        cd -
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix64-coldfire-nightly-eeepc4G.packages
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix64-coldfire-nightly-eeepc4G.log
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix64-coldfire-nightly-eeepc4G.iso
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix64-coldfire-nightly-eeepc4G.iso.zsync
+        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix64-coldfire-nightly-eeepc4G.iso.md5
+fi
+fi # end amd64 EEE
+
+if $BUILD_FORKY_AMD64; then
+
+if $BUILD_FORKY_KDE_AMD64; then
+# kde 64
+lb clean
+lb config -d $DISTRO -p "debpool kanotix-kde-master firefox systemd-extra wine-staging" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a amd64 --initsystem systemd --initramfs live-boot
+echo Kanotix coldfire-nightly Coldfire64 $d$v KDE > config/chroot_local-includes/etc/kanotix-version
+lb build; cd tmpfs; ./isohybrid-acritox kanotix64.iso
+check_iso
+#ls -hgo kanotix64.iso >>binary.log; rm -f kanotix64.iso
+mv kanotix64.iso $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso; cd ..
+cp tmpfs/binary.packages $target/kanotix64-coldfire-nightly-${d}${v}-KDE.packages
+cp tmpfs/binary.log $target/kanotix64-coldfire-nightly-${d}${v}-KDE.log
+cd $target
+if [ ! -f kanotix64-coldfire-nightly-${d}${v}-KDE.iso ]; then
+        echo "$KDISTRO amd64 KDE failed" >>isos-failed.txt
+        cd -
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.log $next/kanotix64-coldfire-nightly-KDE.log
+else
+        md5sum -b kanotix64-coldfire-nightly-${d}${v}-KDE.iso > kanotix64-coldfire-nightly-${d}${v}-KDE.iso.md5
+        zsyncmake kanotix64-coldfire-nightly-${d}${v}-KDE.iso
+        cd -
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.packages $next/kanotix64-coldfire-nightly-KDE.packages
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.log $next/kanotix64-coldfire-nightly-KDE.log
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso $next/kanotix64-coldfire-nightly-KDE.iso
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix64-coldfire-nightly-KDE.iso.zsync
+        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix64-coldfire-nightly-KDE.iso.md5
+fi
+fi # end kde 64
+#
+
+if $BUILD_FORKY_LXDE_AMD64; then
+# lxde 64
+lb clean
+lb config -d $DISTRO -p "debpool kanotix-lxde-master firefox systemd-extra wine-staging" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a amd64 --initsystem systemd --initramfs live-boot
+echo Kanotix coldfire-nightly Coldfire64 $d$v LXDE > config/chroot_local-includes/etc/kanotix-version
+lb build; cd tmpfs; ./isohybrid-acritox kanotix64.iso
+check_iso
+#ls -hgo kanotix64.iso >>binary.log; rm -f kanotix64.iso
+mv kanotix64.iso $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso; cd ..
+cp tmpfs/binary.packages $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.packages
+cp tmpfs/binary.log $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.log
+cd $target
+if [ ! -f kanotix64-coldfire-nightly-${d}${v}-LXDE.iso ]; then
+        echo "$KDISTRO amd64 LXDE failed" >>isos-failed.txt
+        cd -
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix64-coldfire-nightly-LXDE.log
+else
+        md5sum -b kanotix64-coldfire-nightly-${d}${v}-LXDE.iso > kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.md5
+        zsyncmake kanotix64-coldfire-nightly-${d}${v}-LXDE.iso
+        cd -
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.packages $next/kanotix64-coldfire-nightly-LXDE.packages
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix64-coldfire-nightly-LXDE.log
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso $next/kanotix64-coldfire-nightly-LXDE.iso
+        ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix64-coldfire-nightly-LXDE.iso.zsync
+        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix64-coldfire-nightly-LXDE.iso.md5
+fi
+fi #end of lxde64
+fi #end of amd64
+if $BUILD_FORKY_I386; then
+# kde 32
+lb clean
+lb config -d $DISTRO -p "kanotix-kde-master firefox wine-staging" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a i386 --initsystem systemd
+echo Kanotix coldfire-nightly Coldfire32 $d$v KDE > config/chroot_local-includes/etc/kanotix-version
+lb build; cd tmpfs; ./isohybrid-acritox kanotix32.iso
+check_iso
+mv kanotix32.iso $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso; cd ..
+cp tmpfs/binary.packages $target/kanotix32-coldfire-nightly-${d}${v}-KDE.packages
+cp tmpfs/binary.log $target/kanotix32-coldfire-nightly-${d}${v}-KDE.log
+cd $target
+if [ ! -f kanotix32-coldfire-nightly-${d}${v}-KDE.iso ]; then
+        echo "$KDISTRO i386 KDE failed" >>isos-failed.txt
+        cd -
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.log $next/kanotix32-coldfire-nightly-KDE.log
+else
+        md5sum -b kanotix32-coldfire-nightly-${d}${v}-KDE.iso > kanotix32-coldfire-nightly-${d}${v}-KDE.iso.md5
+        zsyncmake kanotix32-coldfire-nightly-${d}${v}-KDE.iso
+        cd -
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.packages $next/kanotix32-coldfire-nightly-KDE.packages
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.log $next/kanotix32-coldfire-nightly-KDE.log
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso $next/kanotix32-coldfire-nightly-KDE.iso
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix32-coldfire-nightly-KDE.iso.zsync
+        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix32-coldfire-nightly-KDE.iso.md5
+fi
+
+# lxde 32
+lb clean
+lb config -d $DISTRO -p "kanotix-lxde-master firefox wine-staging" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a i386 --initsystem systemd
+echo Kanotix coldfire-nightly Coldfire32 $d$v LXDE > config/chroot_local-includes/etc/kanotix-version
+lb build; cd tmpfs; ./isohybrid-acritox kanotix32.iso
+check_iso
+mv kanotix32.iso $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso; cd ..
+cp tmpfs/binary.packages $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.packages
+cp tmpfs/binary.log $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.log
+cd $target
+if [ ! -f kanotix32-coldfire-nightly-${d}${v}-LXDE.iso ]; then
+        echo "$KDISTRO i386 LXDE failed" >>isos-failed.txt
+        cd -
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix32-coldfire-nightly-LXDE.log
+else
+        md5sum -b kanotix32-coldfire-nightly-${d}${v}-LXDE.iso > kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.md5
+        zsyncmake kanotix32-coldfire-nightly-${d}${v}-LXDE.iso
+        cd -
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.packages $next/kanotix32-coldfire-nightly-LXDE.packages
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix32-coldfire-nightly-LXDE.log
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso $next/kanotix32-coldfire-nightly-LXDE.iso
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix32-coldfire-nightly-LXDE.iso.zsync
+        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix32-coldfire-nightly-LXDE.iso.md5
+fi
+fi #end of forky i386 kde lxde
+
+if $BUILD_FORKY_EEE_I386; then
+# eeepc4G with LXDE
+lb clean
+lb config -d $DISTRO -p "kanotix-eeepc4G netsurf-gtk" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a i386 --initsystem systemd
+echo Kanotix coldfire-nightly Coldfire32 $d$v eeepc4G > config/chroot_local-includes/etc/kanotix-version
+lb build; cd tmpfs; ./isohybrid-acritox kanotix32.iso
+check_iso
+mv kanotix32.iso $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso; cd ..
+cp tmpfs/binary.packages $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.packages
+cp tmpfs/binary.log $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.log
+cd $target
+if [ ! -f kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso ]; then
+        echo "$KDISTRO i386 eeepc4G failed" >>isos-failed.txt
+        cd -
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-coldfire-nightly-eeepc4G.log
+else
+        md5sum -b kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.md5
+        zsyncmake kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso
+        cd -
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix32-coldfire-nightly-eeepc4G.packages
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-coldfire-nightly-eeepc4G.log
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix32-coldfire-nightly-eeepc4G.iso
+        ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix32-coldfire-nightly-eeepc4G.iso.zsync
+        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix32-coldfire-nightly-eeepc4G.iso.md5
+fi
+fi #end of i386 eeepc
+fi # end of forky build
+
 
 ################### TOWELFIRE  ###################
 
@@ -421,39 +617,6 @@ else
 fi
 
 fi # end of bookworm EEE build
-
-################### SPEEDFIRE  ###################
-
-if $BUILD_BULLSEYE; then
-git checkout auto/config
-DISTRO=bullseye
-rm -rf cache tmpfs/cache
-sed -i 's/\(export LB_DISTRIBUTION=\).*/\1"'$DISTRO'"/' auto/config
-
-# eeepc4G with LXDE
-lb clean
-lb config -d $DISTRO -p "kanotix-eeepc4G netsurf-gtk" --bootloader grub2 --tmpfs true --tmpfs-options size=18G --apt-http-proxy "http://127.0.0.1:3142" --cache-packages false --gfxoverlays false -a i386 --initsystem systemd
-echo Kanotix speedfire-nightly Speedfire32 $d$v eeepc4G > config/chroot_local-includes/etc/kanotix-version
-lb build; cd tmpfs; ./isohybrid-acritox kanotix32.iso
-check_iso
-mv kanotix32.iso $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso; cd ..
-cp tmpfs/binary.packages $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.packages
-cp tmpfs/binary.log $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.log
-cd $target
-if [ ! -f kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso ]; then
-        cd -
-        ln -s $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-speedfire-nightly-eeepc4G.log
-else
-        md5sum -b kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso.md5
-        zsyncmake kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso
-        cd -
-        ln -s $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix32-speedfire-nightly-eeepc4G.packages
-        ln -s $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-speedfire-nightly-eeepc4G.log
-        ln -s $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix32-speedfire-nightly-eeepc4G.iso
-        ln -s $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix32-speedfire-nightly-eeepc4G.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-speedfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix32-speedfire-nightly-eeepc4G.iso.md5
-fi
-fi # end of bullseye build
 
 
 git checkout auto/config
