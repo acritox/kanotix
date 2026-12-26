@@ -123,14 +123,14 @@ if [ ! -f kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso ]; then
         cd -
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix64-coldfire-nightly-eeepc4G.log
 else
-        md5sum -b kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso > kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.md5
+        sha256sum -b kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso > kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.sha256
         zsyncmake kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso
         cd -
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix64-coldfire-nightly-eeepc4G.packages
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix64-coldfire-nightly-eeepc4G.log
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix64-coldfire-nightly-eeepc4G.iso
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix64-coldfire-nightly-eeepc4G.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix64-coldfire-nightly-eeepc4G.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-eeepc4G.iso.sha256 > $next/kanotix64-coldfire-nightly-eeepc4G.iso.sha256
 fi
 fi # end amd64 EEE
 
@@ -153,14 +153,14 @@ if [ ! -f kanotix64-coldfire-nightly-${d}${v}-KDE.iso ]; then
         cd -
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.log $next/kanotix64-coldfire-nightly-KDE.log
 else
-        md5sum -b kanotix64-coldfire-nightly-${d}${v}-KDE.iso > kanotix64-coldfire-nightly-${d}${v}-KDE.iso.md5
+        sha256sum -b kanotix64-coldfire-nightly-${d}${v}-KDE.iso > kanotix64-coldfire-nightly-${d}${v}-KDE.iso.sha256
         zsyncmake kanotix64-coldfire-nightly-${d}${v}-KDE.iso
         cd -
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.packages $next/kanotix64-coldfire-nightly-KDE.packages
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.log $next/kanotix64-coldfire-nightly-KDE.log
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso $next/kanotix64-coldfire-nightly-KDE.iso
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix64-coldfire-nightly-KDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix64-coldfire-nightly-KDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-KDE.iso.sha256 > $next/kanotix64-coldfire-nightly-KDE.iso.sha256
 fi
 fi # end kde 64
 #
@@ -182,14 +182,14 @@ if [ ! -f kanotix64-coldfire-nightly-${d}${v}-LXDE.iso ]; then
         cd -
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix64-coldfire-nightly-LXDE.log
 else
-        md5sum -b kanotix64-coldfire-nightly-${d}${v}-LXDE.iso > kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.md5
+        sha256sum -b kanotix64-coldfire-nightly-${d}${v}-LXDE.iso > kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.sha256
         zsyncmake kanotix64-coldfire-nightly-${d}${v}-LXDE.iso
         cd -
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.packages $next/kanotix64-coldfire-nightly-LXDE.packages
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix64-coldfire-nightly-LXDE.log
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso $next/kanotix64-coldfire-nightly-LXDE.iso
         ln -s $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix64-coldfire-nightly-LXDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix64-coldfire-nightly-LXDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-coldfire-nightly-${d}${v}-LXDE.iso.sha256 > $next/kanotix64-coldfire-nightly-LXDE.iso.sha256
 fi
 fi #end of lxde64
 fi #end of amd64
@@ -209,14 +209,14 @@ if [ ! -f kanotix32-coldfire-nightly-${d}${v}-KDE.iso ]; then
         cd -
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.log $next/kanotix32-coldfire-nightly-KDE.log
 else
-        md5sum -b kanotix32-coldfire-nightly-${d}${v}-KDE.iso > kanotix32-coldfire-nightly-${d}${v}-KDE.iso.md5
+        sha256sum -b kanotix32-coldfire-nightly-${d}${v}-KDE.iso > kanotix32-coldfire-nightly-${d}${v}-KDE.iso.sha256
         zsyncmake kanotix32-coldfire-nightly-${d}${v}-KDE.iso
         cd -
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.packages $next/kanotix32-coldfire-nightly-KDE.packages
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.log $next/kanotix32-coldfire-nightly-KDE.log
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso $next/kanotix32-coldfire-nightly-KDE.iso
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix32-coldfire-nightly-KDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix32-coldfire-nightly-KDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-KDE.iso.sha256 > $next/kanotix32-coldfire-nightly-KDE.iso.sha256
 fi
 
 # lxde 32
@@ -234,14 +234,14 @@ if [ ! -f kanotix32-coldfire-nightly-${d}${v}-LXDE.iso ]; then
         cd -
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix32-coldfire-nightly-LXDE.log
 else
-        md5sum -b kanotix32-coldfire-nightly-${d}${v}-LXDE.iso > kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.md5
+        sha256sum -b kanotix32-coldfire-nightly-${d}${v}-LXDE.iso > kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.sha256
         zsyncmake kanotix32-coldfire-nightly-${d}${v}-LXDE.iso
         cd -
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.packages $next/kanotix32-coldfire-nightly-LXDE.packages
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.log $next/kanotix32-coldfire-nightly-LXDE.log
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso $next/kanotix32-coldfire-nightly-LXDE.iso
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix32-coldfire-nightly-LXDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix32-coldfire-nightly-LXDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-LXDE.iso.sha256 > $next/kanotix32-coldfire-nightly-LXDE.iso.sha256
 fi
 fi #end of forky i386 kde lxde
 
@@ -261,14 +261,14 @@ if [ ! -f kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso ]; then
         cd -
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-coldfire-nightly-eeepc4G.log
 else
-        md5sum -b kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.md5
+        sha256sum -b kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.sha256
         zsyncmake kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso
         cd -
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix32-coldfire-nightly-eeepc4G.packages
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-coldfire-nightly-eeepc4G.log
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix32-coldfire-nightly-eeepc4G.iso
         ln -s $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix32-coldfire-nightly-eeepc4G.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix32-coldfire-nightly-eeepc4G.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-coldfire-nightly-${d}${v}-eeepc4G.iso.sha256 > $next/kanotix32-coldfire-nightly-eeepc4G.iso.sha256
 fi
 fi #end of i386 eeepc
 fi # end of forky build
@@ -315,14 +315,14 @@ if [ ! -f kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso ]; then
         cd -
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.log $next/kanotix64-towelfire-nightly-eeepc4G.log
 else
-        md5sum -b kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso > kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso.md5
+        sha256sum -b kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso > kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso.sha256
         zsyncmake kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso
         cd -
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix64-towelfire-nightly-eeepc4G.packages
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.log $next/kanotix64-towelfire-nightly-eeepc4G.log
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix64-towelfire-nightly-eeepc4G.iso
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix64-towelfire-nightly-eeepc4G.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix64-towelfire-nightly-eeepc4G.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-towelfire-nightly-${d}${v}-eeepc4G.iso.sha256 > $next/kanotix64-towelfire-nightly-eeepc4G.iso.sha256
 fi
 fi # end amd64 EEE
 
@@ -343,14 +343,14 @@ if [ ! -f kanotix64-towelfire-nightly-${d}${v}-KDE.iso ]; then
         cd -
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-KDE.log $next/kanotix64-towelfire-nightly-KDE.log
 else
-        md5sum -b kanotix64-towelfire-nightly-${d}${v}-KDE.iso > kanotix64-towelfire-nightly-${d}${v}-KDE.iso.md5
+        sha256sum -b kanotix64-towelfire-nightly-${d}${v}-KDE.iso > kanotix64-towelfire-nightly-${d}${v}-KDE.iso.sha256
         zsyncmake kanotix64-towelfire-nightly-${d}${v}-KDE.iso
         cd -
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-KDE.packages $next/kanotix64-towelfire-nightly-KDE.packages
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-KDE.log $next/kanotix64-towelfire-nightly-KDE.log
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-KDE.iso $next/kanotix64-towelfire-nightly-KDE.iso
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix64-towelfire-nightly-KDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-towelfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix64-towelfire-nightly-KDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-towelfire-nightly-${d}${v}-KDE.iso.sha256 > $next/kanotix64-towelfire-nightly-KDE.iso.sha256
 fi
 #
 # lxde 64
@@ -369,14 +369,14 @@ if [ ! -f kanotix64-towelfire-nightly-${d}${v}-LXDE.iso ]; then
         cd -
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.log $next/kanotix64-towelfire-nightly-LXDE.log
 else
-        md5sum -b kanotix64-towelfire-nightly-${d}${v}-LXDE.iso > kanotix64-towelfire-nightly-${d}${v}-LXDE.iso.md5
+        sha256sum -b kanotix64-towelfire-nightly-${d}${v}-LXDE.iso > kanotix64-towelfire-nightly-${d}${v}-LXDE.iso.sha256
         zsyncmake kanotix64-towelfire-nightly-${d}${v}-LXDE.iso
         cd -
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.packages $next/kanotix64-towelfire-nightly-LXDE.packages
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.log $next/kanotix64-towelfire-nightly-LXDE.log
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.iso $next/kanotix64-towelfire-nightly-LXDE.iso
         ln -s $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix64-towelfire-nightly-LXDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix64-towelfire-nightly-LXDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-towelfire-nightly-${d}${v}-LXDE.iso.sha256 > $next/kanotix64-towelfire-nightly-LXDE.iso.sha256
 fi
 fi #end of amd64
 if $BUILD_TRIXIE_I386; then
@@ -395,14 +395,14 @@ if [ ! -f kanotix32-towelfire-nightly-${d}${v}-KDE.iso ]; then
         cd -
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-KDE.log $next/kanotix32-towelfire-nightly-KDE.log
 else
-        md5sum -b kanotix32-towelfire-nightly-${d}${v}-KDE.iso > kanotix32-towelfire-nightly-${d}${v}-KDE.iso.md5
+        sha256sum -b kanotix32-towelfire-nightly-${d}${v}-KDE.iso > kanotix32-towelfire-nightly-${d}${v}-KDE.iso.sha256
         zsyncmake kanotix32-towelfire-nightly-${d}${v}-KDE.iso
         cd -
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-KDE.packages $next/kanotix32-towelfire-nightly-KDE.packages
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-KDE.log $next/kanotix32-towelfire-nightly-KDE.log
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-KDE.iso $next/kanotix32-towelfire-nightly-KDE.iso
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix32-towelfire-nightly-KDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-towelfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix32-towelfire-nightly-KDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-towelfire-nightly-${d}${v}-KDE.iso.sha256 > $next/kanotix32-towelfire-nightly-KDE.iso.sha256
 fi
 
 # lxde 32
@@ -420,14 +420,14 @@ if [ ! -f kanotix32-towelfire-nightly-${d}${v}-LXDE.iso ]; then
         cd -
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.log $next/kanotix32-towelfire-nightly-LXDE.log
 else
-        md5sum -b kanotix32-towelfire-nightly-${d}${v}-LXDE.iso > kanotix32-towelfire-nightly-${d}${v}-LXDE.iso.md5
+        sha256sum -b kanotix32-towelfire-nightly-${d}${v}-LXDE.iso > kanotix32-towelfire-nightly-${d}${v}-LXDE.iso.sha256
         zsyncmake kanotix32-towelfire-nightly-${d}${v}-LXDE.iso
         cd -
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.packages $next/kanotix32-towelfire-nightly-LXDE.packages
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.log $next/kanotix32-towelfire-nightly-LXDE.log
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.iso $next/kanotix32-towelfire-nightly-LXDE.iso
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix32-towelfire-nightly-LXDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix32-towelfire-nightly-LXDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-towelfire-nightly-${d}${v}-LXDE.iso.sha256 > $next/kanotix32-towelfire-nightly-LXDE.iso.sha256
 fi
 fi #end of trixie i386 kde lxde
 
@@ -447,14 +447,14 @@ if [ ! -f kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso ]; then
         cd -
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-towelfire-nightly-eeepc4G.log
 else
-        md5sum -b kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso.md5
+        sha256sum -b kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso.sha256
         zsyncmake kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso
         cd -
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix32-towelfire-nightly-eeepc4G.packages
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-towelfire-nightly-eeepc4G.log
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix32-towelfire-nightly-eeepc4G.iso
         ln -s $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix32-towelfire-nightly-eeepc4G.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix32-towelfire-nightly-eeepc4G.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-towelfire-nightly-${d}${v}-eeepc4G.iso.sha256 > $next/kanotix32-towelfire-nightly-eeepc4G.iso.sha256
 fi
 fi #end of i386 eeepc
 fi # end of trixie build
@@ -495,14 +495,14 @@ if [ ! -f kanotix64-slowfire-nightly-${d}${v}-KDE.iso ]; then
         cd -
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-KDE.log $next/kanotix64-slowfire-nightly-KDE.log
 else
-        md5sum -b kanotix64-slowfire-nightly-${d}${v}-KDE.iso > kanotix64-slowfire-nightly-${d}${v}-KDE.iso.md5
+        sha256sum -b kanotix64-slowfire-nightly-${d}${v}-KDE.iso > kanotix64-slowfire-nightly-${d}${v}-KDE.iso.sha256
         zsyncmake kanotix64-slowfire-nightly-${d}${v}-KDE.iso
         cd -
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-KDE.packages $next/kanotix64-slowfire-nightly-KDE.packages
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-KDE.log $next/kanotix64-slowfire-nightly-KDE.log
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-KDE.iso $next/kanotix64-slowfire-nightly-KDE.iso
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix64-slowfire-nightly-KDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-slowfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix64-slowfire-nightly-KDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-slowfire-nightly-${d}${v}-KDE.iso.sha256 > $next/kanotix64-slowfire-nightly-KDE.iso.sha256
 fi
 #
 # lxde 64
@@ -521,14 +521,14 @@ if [ ! -f kanotix64-slowfire-nightly-${d}${v}-LXDE.iso ]; then
         cd -
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.log $next/kanotix64-slowfire-nightly-LXDE.log
 else
-        md5sum -b kanotix64-slowfire-nightly-${d}${v}-LXDE.iso > kanotix64-slowfire-nightly-${d}${v}-LXDE.iso.md5
+        sha256sum -b kanotix64-slowfire-nightly-${d}${v}-LXDE.iso > kanotix64-slowfire-nightly-${d}${v}-LXDE.iso.sha256
         zsyncmake kanotix64-slowfire-nightly-${d}${v}-LXDE.iso
         cd -
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.packages $next/kanotix64-slowfire-nightly-LXDE.packages
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.log $next/kanotix64-slowfire-nightly-LXDE.log
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.iso $next/kanotix64-slowfire-nightly-LXDE.iso
         ln -s $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix64-slowfire-nightly-LXDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix64-slowfire-nightly-LXDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix64-slowfire-nightly-${d}${v}-LXDE.iso.sha256 > $next/kanotix64-slowfire-nightly-LXDE.iso.sha256
 fi
 
 # kde 32
@@ -546,14 +546,14 @@ if [ ! -f kanotix32-slowfire-nightly-${d}${v}-KDE.iso ]; then
         cd -
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-KDE.log $next/kanotix32-slowfire-nightly-KDE.log
 else
-        md5sum -b kanotix32-slowfire-nightly-${d}${v}-KDE.iso > kanotix32-slowfire-nightly-${d}${v}-KDE.iso.md5
+        sha256sum -b kanotix32-slowfire-nightly-${d}${v}-KDE.iso > kanotix32-slowfire-nightly-${d}${v}-KDE.iso.sha256
         zsyncmake kanotix32-slowfire-nightly-${d}${v}-KDE.iso
         cd -
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-KDE.packages $next/kanotix32-slowfire-nightly-KDE.packages
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-KDE.log $next/kanotix32-slowfire-nightly-KDE.log
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-KDE.iso $next/kanotix32-slowfire-nightly-KDE.iso
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-KDE.iso.zsync $next/kanotix32-slowfire-nightly-KDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-slowfire-nightly-${d}${v}-KDE.iso.md5 > $next/kanotix32-slowfire-nightly-KDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-slowfire-nightly-${d}${v}-KDE.iso.sha256 > $next/kanotix32-slowfire-nightly-KDE.iso.sha256
 fi
 
 # lxde 32
@@ -571,14 +571,14 @@ if [ ! -f kanotix32-slowfire-nightly-${d}${v}-LXDE.iso ]; then
         cd -
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.log $next/kanotix32-slowfire-nightly-LXDE.log
 else
-        md5sum -b kanotix32-slowfire-nightly-${d}${v}-LXDE.iso > kanotix32-slowfire-nightly-${d}${v}-LXDE.iso.md5
+        sha256sum -b kanotix32-slowfire-nightly-${d}${v}-LXDE.iso > kanotix32-slowfire-nightly-${d}${v}-LXDE.iso.sha256
         zsyncmake kanotix32-slowfire-nightly-${d}${v}-LXDE.iso
         cd -
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.packages $next/kanotix32-slowfire-nightly-LXDE.packages
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.log $next/kanotix32-slowfire-nightly-LXDE.log
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.iso $next/kanotix32-slowfire-nightly-LXDE.iso
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.iso.zsync $next/kanotix32-slowfire-nightly-LXDE.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.iso.md5 > $next/kanotix32-slowfire-nightly-LXDE.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-slowfire-nightly-${d}${v}-LXDE.iso.sha256 > $next/kanotix32-slowfire-nightly-LXDE.iso.sha256
 fi
 
 fi # end of normal bookworm build
@@ -606,14 +606,14 @@ if [ ! -f kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso ]; then
         cd -
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-slowfire-nightly-eeepc4G.log
 else
-        md5sum -b kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso.md5
+        sha256sum -b kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso > kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso.sha256
         zsyncmake kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso
         cd -
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.packages $next/kanotix32-slowfire-nightly-eeepc4G.packages
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.log $next/kanotix32-slowfire-nightly-eeepc4G.log
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso $next/kanotix32-slowfire-nightly-eeepc4G.iso
         ln -s $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso.zsync $next/kanotix32-slowfire-nightly-eeepc4G.iso.zsync
-        sed "s/${d}${v}-//" $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso.md5 > $next/kanotix32-slowfire-nightly-eeepc4G.iso.md5
+        sed "s/${d}${v}-//" $target/kanotix32-slowfire-nightly-${d}${v}-eeepc4G.iso.sha256 > $next/kanotix32-slowfire-nightly-eeepc4G.iso.sha256
 fi
 
 fi # end of bookworm EEE build
